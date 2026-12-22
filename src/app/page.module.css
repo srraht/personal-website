@@ -84,6 +84,20 @@
   letter-spacing: -0.025em;
   text-wrap: pretty;
 }
+/* Same type as the paragraphs, a step down in size. */
+.social {
+  display: inline-block;
+  margin-top: 1.4em;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.social:not(:hover) {
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
 .portrait {
   position: relative;
   aspect-ratio: 4 / 5;

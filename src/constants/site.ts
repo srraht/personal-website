@@ -55,6 +55,7 @@ export const SOCIALS = {
   instagram: { label: "Instagram", href: "#" },
   arena: { label: "Are.na", href: "#" },
   github: { label: "GitHub", href: "#" },
+  linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/sarah-m-tran/" },
   readcv: { label: "Read.cv", href: "#" },
 } as const satisfies Record<string, SocialLink>;
 

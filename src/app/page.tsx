@@ -4,7 +4,7 @@ import { GlassName } from "@/components/GlassName/GlassName";
 import { Parallax } from "@/components/Parallax/Parallax";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
 import { HOME } from "@/constants/home";
-import { SITE } from "@/constants/site";
+import { SITE, SOCIALS } from "@/constants/site";
 import styles from "./page.module.css";
 
 /**
@@ -70,6 +70,14 @@ export default function HomePage() {
           {about.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
+          <a
+            href={SOCIALS.linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.social}
+          >
+            {SOCIALS.linkedin.label} ↗
+          </a>
         </div>
       </section>
     </main>
