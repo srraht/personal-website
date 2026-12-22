@@ -1,0 +1,19 @@
+/* Hidden until loaded, then eases in. */
+.fade {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.fade[data-loaded] {
+  opacity: 1;
+}
+/* Already cached: loaded by the first paint, so give the fade somewhere to start. */
+@starting-style {
+  .fade[data-loaded] {
+    opacity: 0;
+  }
+}
+@media (scripting: none) {
+  .fade {
+    opacity: 1;
+  }
+}

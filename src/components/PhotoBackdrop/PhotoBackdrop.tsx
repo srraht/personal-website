@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
+import { FadeImage } from "@/components/FadeImage/FadeImage";
 import { Parallax } from "@/components/Parallax/Parallax";
 import { photoTint } from "./photoTint";
 import styles from "./PhotoBackdrop.module.css";
@@ -36,7 +36,7 @@ export async function PhotoBackdrop({ src, alt, position, scrim }: Backdrop) {
       <style>{`:root{--photo-shade:${shade};}`}</style>
       {/* Rises a little over the length of the page (parallax). */}
       <Parallax mode="fixed">
-        <Image
+        <FadeImage
           src={src}
           alt={alt}
           fill

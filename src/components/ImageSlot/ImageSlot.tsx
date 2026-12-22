@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/FadeImage/FadeImage";
 import styles from "./ImageSlot.module.css";
 
 interface Props {
@@ -25,7 +25,7 @@ export function ImageSlot({
   return (
     <div className={`${styles.slot} ${className ?? ""}`}>
       {src ? (
-        <Image
+        <FadeImage
           className={styles.img}
           src={src}
           alt={alt}

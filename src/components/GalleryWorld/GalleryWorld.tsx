@@ -257,22 +257,26 @@ export function GalleryWorld({
     // front casts its shade onto whatever sits behind it.
     const tinted: { img: HTMLImageElement; onLoad: () => void }[] = [];
     if (tone === "soft") {
-      for (const { el } of items) {
+      for (const { el, ground } of items) {
         const img = el.querySelector("img");
         if (!img) continue;
         const onLoad = () => {
+          delete ground?.dataset.pending;
           const tint = shadowTint(img);
           if (!tint) return;
           el.style.setProperty("--shadow-rgb", tint.rgb);
           el.style.setProperty("--shadow-a", tint.alpha);
-          const g = items.find((it) => it.el === el)?.ground;
-          g?.style.setProperty("--shadow-rgb", tint.rgb);
-          g?.style.setProperty("--shadow-a", tint.alpha);
+          ground?.style.setProperty("--shadow-rgb", tint.rgb);
+          ground?.style.setProperty("--shadow-a", tint.alpha);
           const fc = finishCards.find((f) => f.el === el);
           if (fc) fc.glow = tint.glow;
         };
         if (img.complete && img.naturalWidth) onLoad();
-        else img.addEventListener("load", onLoad, { once: true });
+        else {
+          // No shadow until there's a photo to cast it.
+          if (ground) ground.dataset.pending = "";
+          img.addEventListener("load", onLoad, { once: true });
+        }
         tinted.push({ img, onLoad });
       }
     }

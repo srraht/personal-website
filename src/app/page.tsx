@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { BodyTheme } from "@/components/BodyTheme";
+import { FadeImage } from "@/components/FadeImage/FadeImage";
 import { GlassName } from "@/components/GlassName/GlassName";
 import { Parallax } from "@/components/Parallax/Parallax";
 import { SiteNav } from "@/components/SiteNav/SiteNav";
@@ -25,7 +25,7 @@ export default function HomePage() {
       <section className={styles.cover} data-theme="dark">
         {/* Drifts down slower than the page as the cover scrolls away (parallax). */}
         <Parallax mode="cover">
-          <Image
+          <FadeImage
             src={cover.image}
             alt={cover.alt}
             fill
@@ -52,7 +52,7 @@ export default function HomePage() {
 
       <section id={about.id} className={styles.about}>
         <div className={styles.portrait}>
-          <Image
+          <FadeImage
             src={about.photo.src}
             alt={about.photo.alt}
             fill

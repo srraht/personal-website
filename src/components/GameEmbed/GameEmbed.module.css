@@ -31,10 +31,12 @@
   font: inherit;
   cursor: pointer;
 }
-.cover {
+.poster .cover {
   object-fit: cover;
   filter: brightness(0.6);
-  transition: filter 0.3s ease;
+  transition:
+    filter 0.3s ease,
+    opacity 0.9s ease; /* FadeImage's fade */
 }
 .poster:hover .cover,
 .poster:focus-visible .cover {

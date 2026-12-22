@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BodyTheme } from "@/components/BodyTheme";
+import { FadeHtml } from "@/components/FadeImage/FadeHtml";
 import { GlassName } from "@/components/GlassName/GlassName";
 import {
   PhotoBackdrop,
@@ -110,7 +111,7 @@ export function Article({
         />
         <div className={styles.postBody}>
           {/* Written by the site owner in /content, so raw HTML from our own renderer is fine. */}
-          <div dangerouslySetInnerHTML={{ __html: html }} />
+          <FadeHtml html={html} />
           {children}
         </div>
       </article>

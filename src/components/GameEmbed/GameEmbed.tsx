@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { FadeImage } from "@/components/FadeImage/FadeImage";
 import styles from "./GameEmbed.module.css";
 
 export interface Game {
@@ -22,7 +22,7 @@ export function GameEmbed({ title, src, page, cover }: Game) {
   const [playing, setPlaying] = useState(false);
   const poster = (
     <>
-      <Image src={cover} alt="" fill sizes="(max-width: 1080px) 100vw, 1000px" className={styles.cover} />
+      <FadeImage src={cover} alt="" fill sizes="(max-width: 1080px) 100vw, 1000px" className={styles.cover} />
       <span className={styles.play}>Play</span>
     </>
   );
