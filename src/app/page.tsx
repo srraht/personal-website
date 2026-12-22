@@ -1,69 +1,77 @@
 import Image from "next/image";
+import { BodyTheme } from "@/components/BodyTheme";
+import { GlassName } from "@/components/GlassName/GlassName";
+import { Parallax } from "@/components/Parallax/Parallax";
+import { SiteNav } from "@/components/SiteNav/SiteNav";
+import { HOME } from "@/constants/home";
+import { SITE } from "@/constants/site";
 import styles from "./page.module.css";
 
-export default function Home() {
+/**
+ * The portrait is a landscape photo cover-cropped into a tall frame, then CSS-zoomed,
+ * so it's drawn much wider than its frame. Tell next/image the real drawn width or it
+ * serves a too-small file and the zoom upscales it (blurry).
+ * Frame ≈ 25vw desktop (4:5) / 100vw mobile (1:1); landscape 4:3 photo → ×1.67 / ×1.33.
+ */
+function portraitSizes(zoom: number) {
+  return `(max-width: 720px) ${Math.ceil(134 * zoom)}vw, ${Math.ceil(42 * zoom)}vw`;
+}
+
+export default function HomePage() {
+  const { cover, caption, about, glass, glassVariant, glassLens } = HOME;
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className={styles.page} data-theme="light">
+      <BodyTheme theme="light" />
+      <section className={styles.cover} data-theme="dark">
+        {/* Drifts down slower than the page as the cover scrolls away (parallax). */}
+        <Parallax mode="cover">
+          <Image
+            src={cover.image}
+            alt={cover.alt}
+            fill
+            preload
+            sizes="100vw"
+            className={styles.photo}
+            style={{ objectPosition: cover.position }}
+          />
+        </Parallax>
+        <div className={styles.scrim} aria-hidden />
+        <SiteNav tone="light" overlay active="home" />
+        <GlassName
+          text={SITE.name}
+          className={styles.name}
+          variant={glassVariant}
+          wave={glass}
+          lens={glassLens}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className={styles.caption}>
+          <span>{caption.left}</span>
+          <span>{caption.right}</span>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id={about.id} className={styles.about}>
+        <div className={styles.portrait}>
+          <Image
+            src={about.photo.src}
+            alt={about.photo.alt}
+            fill
+            sizes={portraitSizes(about.photo.zoom)}
+            className={styles.portraitImg}
+            style={{
+              objectPosition: about.photo.position,
+              transform: `scale(${about.photo.zoom})`,
+              transformOrigin: about.photo.position,
+            }}
+          />
         </div>
-      </main>
-    </div>
+        <div className={styles.aboutBody}>
+          <h2 className={styles.label}>{about.heading}</h2>
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

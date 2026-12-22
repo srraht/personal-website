@@ -1,0 +1,51 @@
+.page {
+  min-height: 100vh;
+}
+.wall {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--coal);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.card {
+  position: absolute;
+  margin: 0;
+  z-index: 2;
+}
+.frame {
+  position: relative;
+  background: var(--bone);
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--red);
+  background: var(--coal);
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding: 46px var(--gutter);
+  border-top: 1px solid var(--bone);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+.email {
+  border-bottom: 2px solid var(--red);
+}
+@media (max-width: 720px) {
+  .card {
+    width: 78vw !important;
+  }
+  .foot {
+    flex-wrap: wrap;
+  }
+}

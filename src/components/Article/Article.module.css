@@ -1,0 +1,400 @@
+/* Footer always at the bottom: page fills the screen, the footer (last child) takes
+   whatever space is left above it. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.page > :last-child {
+  margin-top: auto;
+}
+/* Post page with a cover photo: white type over the fixed photo, glass title, and the
+   text column on frost (top/bottom meet the header and footer rules). */
+.photoPost {
+  position: relative;
+  isolation: isolate; /* PhotoBackdrop sits at z −1 inside this */
+  overflow-x: clip; /* 100vw includes the scrollbar: no sideways scroll from the band */
+  /* Frost band fade lengths (top / bottom). Bigger = softer; text spacing follows. */
+  --fade-top: 440px;
+  --fade-bottom: 360px;
+  color: rgba(255, 255, 255, 0.88);
+  --rule-soft: rgba(255, 255, 255, 0.22);
+}
+.photoPost .postBody {
+  position: relative;
+  isolation: isolate;
+  color: rgba(255, 255, 255, 0.94);
+}
+/* The text column sits on a frosted-glass band running edge to edge of the screen.
+   Top and bottom fade on a long eased (smootherstep) curve, so it melts in and out of
+   the photo; the text sits in the solid middle. The column is centred, so ±50vw from
+   its middle reaches both edges. */
+.photoPost .postBody::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* The band runs past the text by the bottom fade (less the solid margin below). */
+  bottom: calc((var(--fade-bottom) - 40px) * -1);
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  z-index: -1;
+  background: var(--frost-bg);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.000) calc(var(--fade-top) * 0),
+    rgba(0, 0, 0, 0.001) calc(var(--fade-top) * 0.05),
+    rgba(0, 0, 0, 0.009) calc(var(--fade-top) * 0.1),
+    rgba(0, 0, 0, 0.027) calc(var(--fade-top) * 0.15),
+    rgba(0, 0, 0, 0.058) calc(var(--fade-top) * 0.2),
+    rgba(0, 0, 0, 0.104) calc(var(--fade-top) * 0.25),
+    rgba(0, 0, 0, 0.163) calc(var(--fade-top) * 0.3),
+    rgba(0, 0, 0, 0.235) calc(var(--fade-top) * 0.35),
+    rgba(0, 0, 0, 0.317) calc(var(--fade-top) * 0.4),
+    rgba(0, 0, 0, 0.407) calc(var(--fade-top) * 0.45),
+    rgba(0, 0, 0, 0.500) calc(var(--fade-top) * 0.5),
+    rgba(0, 0, 0, 0.593) calc(var(--fade-top) * 0.55),
+    rgba(0, 0, 0, 0.683) calc(var(--fade-top) * 0.6),
+    rgba(0, 0, 0, 0.765) calc(var(--fade-top) * 0.65),
+    rgba(0, 0, 0, 0.837) calc(var(--fade-top) * 0.7),
+    rgba(0, 0, 0, 0.896) calc(var(--fade-top) * 0.75),
+    rgba(0, 0, 0, 0.942) calc(var(--fade-top) * 0.8),
+    rgba(0, 0, 0, 0.973) calc(var(--fade-top) * 0.85),
+    rgba(0, 0, 0, 0.991) calc(var(--fade-top) * 0.9),
+    rgba(0, 0, 0, 0.999) calc(var(--fade-top) * 0.95),
+    rgba(0, 0, 0, 1.000) calc(var(--fade-top) * 1),
+    rgba(0, 0, 0, 1.000) calc(100% - var(--fade-bottom) * 1),
+    rgba(0, 0, 0, 0.999) calc(100% - var(--fade-bottom) * 0.95),
+    rgba(0, 0, 0, 0.991) calc(100% - var(--fade-bottom) * 0.9),
+    rgba(0, 0, 0, 0.973) calc(100% - var(--fade-bottom) * 0.85),
+    rgba(0, 0, 0, 0.942) calc(100% - var(--fade-bottom) * 0.8),
+    rgba(0, 0, 0, 0.896) calc(100% - var(--fade-bottom) * 0.75),
+    rgba(0, 0, 0, 0.837) calc(100% - var(--fade-bottom) * 0.7),
+    rgba(0, 0, 0, 0.765) calc(100% - var(--fade-bottom) * 0.65),
+    rgba(0, 0, 0, 0.683) calc(100% - var(--fade-bottom) * 0.6),
+    rgba(0, 0, 0, 0.593) calc(100% - var(--fade-bottom) * 0.55),
+    rgba(0, 0, 0, 0.500) calc(100% - var(--fade-bottom) * 0.5),
+    rgba(0, 0, 0, 0.407) calc(100% - var(--fade-bottom) * 0.45),
+    rgba(0, 0, 0, 0.317) calc(100% - var(--fade-bottom) * 0.4),
+    rgba(0, 0, 0, 0.235) calc(100% - var(--fade-bottom) * 0.35),
+    rgba(0, 0, 0, 0.163) calc(100% - var(--fade-bottom) * 0.3),
+    rgba(0, 0, 0, 0.104) calc(100% - var(--fade-bottom) * 0.25),
+    rgba(0, 0, 0, 0.058) calc(100% - var(--fade-bottom) * 0.2),
+    rgba(0, 0, 0, 0.027) calc(100% - var(--fade-bottom) * 0.15),
+    rgba(0, 0, 0, 0.009) calc(100% - var(--fade-bottom) * 0.1),
+    rgba(0, 0, 0, 0.001) calc(100% - var(--fade-bottom) * 0.05),
+    rgba(0, 0, 0, 0.000) calc(100% - var(--fade-bottom) * 0)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.000) calc(var(--fade-top) * 0),
+    rgba(0, 0, 0, 0.001) calc(var(--fade-top) * 0.05),
+    rgba(0, 0, 0, 0.009) calc(var(--fade-top) * 0.1),
+    rgba(0, 0, 0, 0.027) calc(var(--fade-top) * 0.15),
+    rgba(0, 0, 0, 0.058) calc(var(--fade-top) * 0.2),
+    rgba(0, 0, 0, 0.104) calc(var(--fade-top) * 0.25),
+    rgba(0, 0, 0, 0.163) calc(var(--fade-top) * 0.3),
+    rgba(0, 0, 0, 0.235) calc(var(--fade-top) * 0.35),
+    rgba(0, 0, 0, 0.317) calc(var(--fade-top) * 0.4),
+    rgba(0, 0, 0, 0.407) calc(var(--fade-top) * 0.45),
+    rgba(0, 0, 0, 0.500) calc(var(--fade-top) * 0.5),
+    rgba(0, 0, 0, 0.593) calc(var(--fade-top) * 0.55),
+    rgba(0, 0, 0, 0.683) calc(var(--fade-top) * 0.6),
+    rgba(0, 0, 0, 0.765) calc(var(--fade-top) * 0.65),
+    rgba(0, 0, 0, 0.837) calc(var(--fade-top) * 0.7),
+    rgba(0, 0, 0, 0.896) calc(var(--fade-top) * 0.75),
+    rgba(0, 0, 0, 0.942) calc(var(--fade-top) * 0.8),
+    rgba(0, 0, 0, 0.973) calc(var(--fade-top) * 0.85),
+    rgba(0, 0, 0, 0.991) calc(var(--fade-top) * 0.9),
+    rgba(0, 0, 0, 0.999) calc(var(--fade-top) * 0.95),
+    rgba(0, 0, 0, 1.000) calc(var(--fade-top) * 1),
+    rgba(0, 0, 0, 1.000) calc(100% - var(--fade-bottom) * 1),
+    rgba(0, 0, 0, 0.999) calc(100% - var(--fade-bottom) * 0.95),
+    rgba(0, 0, 0, 0.991) calc(100% - var(--fade-bottom) * 0.9),
+    rgba(0, 0, 0, 0.973) calc(100% - var(--fade-bottom) * 0.85),
+    rgba(0, 0, 0, 0.942) calc(100% - var(--fade-bottom) * 0.8),
+    rgba(0, 0, 0, 0.896) calc(100% - var(--fade-bottom) * 0.75),
+    rgba(0, 0, 0, 0.837) calc(100% - var(--fade-bottom) * 0.7),
+    rgba(0, 0, 0, 0.765) calc(100% - var(--fade-bottom) * 0.65),
+    rgba(0, 0, 0, 0.683) calc(100% - var(--fade-bottom) * 0.6),
+    rgba(0, 0, 0, 0.593) calc(100% - var(--fade-bottom) * 0.55),
+    rgba(0, 0, 0, 0.500) calc(100% - var(--fade-bottom) * 0.5),
+    rgba(0, 0, 0, 0.407) calc(100% - var(--fade-bottom) * 0.45),
+    rgba(0, 0, 0, 0.317) calc(100% - var(--fade-bottom) * 0.4),
+    rgba(0, 0, 0, 0.235) calc(100% - var(--fade-bottom) * 0.35),
+    rgba(0, 0, 0, 0.163) calc(100% - var(--fade-bottom) * 0.3),
+    rgba(0, 0, 0, 0.104) calc(100% - var(--fade-bottom) * 0.25),
+    rgba(0, 0, 0, 0.058) calc(100% - var(--fade-bottom) * 0.2),
+    rgba(0, 0, 0, 0.027) calc(100% - var(--fade-bottom) * 0.15),
+    rgba(0, 0, 0, 0.009) calc(100% - var(--fade-bottom) * 0.1),
+    rgba(0, 0, 0, 0.001) calc(100% - var(--fade-bottom) * 0.05),
+    rgba(0, 0, 0, 0.000) calc(100% - var(--fade-bottom) * 0)
+  );
+  pointer-events: none;
+}
+.photoPost .postBody {
+  padding-top: calc(var(--fade-top) * 0.7); /* text starts once the frost is ~85% in */
+  padding-bottom: 80px;
+}
+/* Outline: above the frost band (which runs edge to edge), in dark-photo colours. */
+.photoPost .rail {
+  z-index: 4;
+  --paper: rgb(var(--photo-shade, 10, 14, 20));
+  --paper-2: rgba(255, 255, 255, 0.12);
+  --red: #ff7566;
+}
+.photoPost .rail a:not([aria-current]):not(:hover) {
+  opacity: 0.85; /* the default 0.55 is too faint over a photo */
+}
+@media (max-width: 960px) {
+  /* Clear the sticky outline bar when jumping to a section. */
+  .photoPost .postBody h2,
+  .photoPost .postBody h3 {
+    scroll-margin-top: 76px;
+  }
+}
+/* Room under the column for the bottom fade, so the band ends above the footer. */
+.photoPost .postLayout {
+  padding-bottom: var(--fade-bottom);
+}
+
+/* Photo post hero: one screen, the photo (fixed backdrop) shows through; title in
+   liquid glass, sized and placed like the home page name. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  flex: none;
+  color: #fff;
+}
+/* Title + date, stacked and centred in the hero both ways. Each has padding so the
+   glass warp isn't clipped by its canvas. */
+.heroTitles {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.heroTitle {
+  padding: 28px 36px 12px;
+  text-wrap: balance;
+  font-size: clamp(64px, 14.5vw, 360px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+.heroDate {
+  padding: 14px 24px;
+  font-size: clamp(18px, 2vw, 32px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Post page */
+.postHead {
+  padding: 64px var(--gutter) 48px;
+  border-bottom: 1px solid var(--rule-soft);
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  text-align: center;
+}
+.postMeta {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+}
+.postTitle {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 88px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.postDek {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.4;
+  max-width: 52ch;
+  text-wrap: pretty;
+  opacity: 0.8;
+}
+/* rail | article | mirror spacer → article sits dead centre.
+   The title row spans all columns; the rail spans both rows so its sticky
+   box starts at the very top and its tabs are viewport-centred from load. */
+.postLayout {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 80ch) minmax(200px, 1fr);
+  grid-template-rows: auto 1fr;
+  padding: 0 0 96px;
+}
+.postLayout > .postHead {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.postLayout > .rail {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.postBody {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 56px var(--gutter) 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+}
+.postBody > :first-child,
+.postBody > div > :first-child {
+  margin-top: 0;
+}
+.postBody p {
+  margin: 0 0 1.35em;
+}
+.postBody h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  scroll-margin-top: 32px;
+}
+.postBody h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  scroll-margin-top: 32px;
+}
+.postBody a {
+  border-bottom: 1px solid currentColor;
+}
+.postBody blockquote {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--rule-soft);
+  opacity: 0.85;
+}
+.postBody ul,
+.postBody ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.35em;
+}
+.postBody hr {
+  border: 0;
+  border-top: 1px solid var(--rule-soft);
+  margin: 2.4em 0;
+}
+.postBody code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.postBody pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-soft);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.postBody figure {
+  margin: 2.2em 0;
+}
+.postBody figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.postBody figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+@media (max-width: 960px) {
+  .postLayout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+  .postLayout > .postHead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .postLayout > .rail {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .postBody {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 100ch;
+    margin: 0 auto;
+    padding-top: 40px;
+  }
+}
+/* Minimal outline: current section at full strength, the rest stepped back. */
+.photoPost .railMinimal a:not([aria-current]):not(:hover) {
+  opacity: 0.6;
+}
+.postBody table {
+  width: 100%;
+  margin: 0 0 1.8em;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+.postBody th,
+.postBody td {
+  padding: 10px 0 10px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: right;
+}
+.postBody th {
+  font-weight: 500;
+}
+.postBody th:first-child,
+.postBody td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+/* Phones: small enough for the longest title word ("STATISTICAL"). */
+@media (max-width: 720px) {
+  .heroTitles {
+    left: 20px;
+    right: 20px;
+  }
+  .heroTitle {
+    padding: 28px 12px 8px;
+    font-size: 20vw;
+    line-height: 0.84;
+  }
+  /* Small enough for a long title word ("STATISTICAL"). */
+  .heroTitle.longWord {
+    font-size: 15vw;
+  }
+  .postBody table {
+    font-size: 13px;
+  }
+  .postBody th,
+  .postBody td {
+    padding-left: 8px;
+  }
+}

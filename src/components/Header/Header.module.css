@@ -1,0 +1,160 @@
+.header {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  position: relative;
+  z-index: 5;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+}
+.flexNone {
+  flex: none;
+}
+
+.brand {
+  padding: 22px var(--gutter) 20px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nameLg {
+  font-size: clamp(34px, 5vw, 76px);
+}
+.nameMd {
+  font-size: clamp(28px, 4vw, 56px);
+}
+
+.navWrap {
+  padding: 22px var(--gutter) 20px;
+  display: flex;
+  align-items: center;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+.row {
+  display: flex;
+  gap: 6px;
+}
+.link {
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  transition: background 0.12s, color 0.12s;
+}
+.link:hover {
+  background: var(--hover-bg);
+  color: var(--hover-fg);
+}
+.active,
+.active:hover {
+  background: var(--red);
+  color: var(--paper);
+}
+[data-theme="dark"] .active {
+  border-color: var(--red);
+  color: var(--bone);
+}
+
+/* Mobile hamburger — hidden on desktop */
+.burgerWrap,
+.mobileNav {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .brand {
+    padding: 16px 20px;
+    gap: 14px;
+  }
+  .logo {
+    width: 32px !important;
+  }
+  .nameLg,
+  .nameMd {
+    font-size: clamp(22px, 7vw, 40px);
+  }
+  .navWrap {
+    display: none;
+  }
+  .burgerWrap {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+  }
+  .burger {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .burger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.18s, opacity 0.18s;
+  }
+  .burger:hover {
+    background: var(--hover-bg);
+    color: var(--hover-fg);
+  }
+  .burgerOpen span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .burgerOpen span:nth-child(2) {
+    opacity: 0;
+  }
+  .burgerOpen span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  .mobileNav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .mobileLink {
+    padding: 18px 20px;
+    border-top: 1px solid var(--rule-soft);
+    transition: background 0.12s, color 0.12s;
+  }
+  .mobileLink:first-child {
+    border-top: 0;
+  }
+  .mobileLink:hover {
+    background: var(--hover-bg);
+    color: var(--hover-fg);
+  }
+}

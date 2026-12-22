@@ -1,0 +1,151 @@
+/* Footer always at the bottom: page fills the screen, the footer (last child) takes
+   whatever space is left above it. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.page > :last-child {
+  margin-top: auto;
+}
+/* Index: white, slightly see-through type over a fixed photo (like the home cover). */
+.photoPage {
+  position: relative;
+  isolation: isolate; /* PhotoBackdrop sits at z −1 inside this */
+  overflow-x: clip; /* the hover frost reaches past the right edge: no sideways scroll */
+  color: rgba(255, 255, 255, 0.88);
+  --rule-soft: rgba(255, 255, 255, 0.22);
+}
+/* Frosted glass that fades out left and right on an eased (smootherstep) curve, so
+   there's no visible line where it starts or ends. --fade = fade width per side. */
+.photoPage .titleWrap::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--frost-bg);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  /* Horizontal eased fade (uses --fade from the same element). */
+  --frost-mask-x: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.000) calc(var(--fade) * 0),
+    rgba(0, 0, 0, 0.009) calc(var(--fade) * 0.1),
+    rgba(0, 0, 0, 0.058) calc(var(--fade) * 0.2),
+    rgba(0, 0, 0, 0.163) calc(var(--fade) * 0.3),
+    rgba(0, 0, 0, 0.317) calc(var(--fade) * 0.4),
+    rgba(0, 0, 0, 0.500) calc(var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.683) calc(var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.837) calc(var(--fade) * 0.7),
+    rgba(0, 0, 0, 0.942) calc(var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.991) calc(var(--fade) * 0.9),
+    rgba(0, 0, 0, 1.000) calc(var(--fade) * 1),
+    rgba(0, 0, 0, 1.000) calc(100% - var(--fade) * 1),
+    rgba(0, 0, 0, 0.991) calc(100% - var(--fade) * 0.9),
+    rgba(0, 0, 0, 0.942) calc(100% - var(--fade) * 0.8),
+    rgba(0, 0, 0, 0.837) calc(100% - var(--fade) * 0.7),
+    rgba(0, 0, 0, 0.683) calc(100% - var(--fade) * 0.6),
+    rgba(0, 0, 0, 0.500) calc(100% - var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.317) calc(100% - var(--fade) * 0.4),
+    rgba(0, 0, 0, 0.163) calc(100% - var(--fade) * 0.3),
+    rgba(0, 0, 0, 0.058) calc(100% - var(--fade) * 0.2),
+    rgba(0, 0, 0, 0.009) calc(100% - var(--fade) * 0.1),
+    rgba(0, 0, 0, 0.000) calc(100% - var(--fade) * 0)
+  );
+  -webkit-mask-image: var(--frost-mask-x);
+  mask-image: var(--frost-mask-x);
+  pointer-events: none;
+}
+
+/* Index — hovered post: frost behind just its text, the full row tall. */
+.photoPage .titleWrap {
+  position: relative;
+  isolation: isolate;
+  justify-self: start; /* hug the text, so the frost does too */
+}
+.photoPage .titleWrap::before {
+  /* Fade width on each side. Bigger = more gradual, seamless edge. */
+  --fade: 160px;
+  /* Row padding top/bottom; the fade sits just outside the text left/right. */
+  inset: -32px calc(var(--fade) * -1);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* The fade reaches back over the date column: keep the date above it. */
+.photoPage .date {
+  position: relative;
+  z-index: 1;
+}
+.photoPage .row:hover .titleWrap::before,
+.photoPage .row:focus-visible .titleWrap::before {
+  opacity: 1;
+}
+
+/* Index */
+.list {
+  padding: 0 var(--gutter) 96px;
+}
+.cols,
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+}
+.cols {
+  padding: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.row {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  align-items: start;
+}
+.row:hover {
+  color: inherit;
+}
+.date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding-top: 8px;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.titleWrap {
+  display: grid;
+  gap: 10px;
+}
+.title {
+  font-size: clamp(24px, 2.7vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.row:hover .title {
+  transform: translateX(10px);
+}
+.dek {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 62ch;
+  text-wrap: pretty;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+.empty {
+  padding: 60px 0;
+  font-size: 15px;
+  opacity: 0.6;
+}
+@media (max-width: 720px) {
+  .list {
+    padding: 0 20px 72px;
+  }
+  .cols,
+  .row {
+    grid-template-columns: 96px 1fr;
+  }
+}

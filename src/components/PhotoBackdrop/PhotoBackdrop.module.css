@@ -1,0 +1,30 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.img {
+  object-fit: cover;
+}
+/* Keeps white type readable: the photo's own colour, darker (--tint, from
+   photoTint.ts), multiplied over it, so it darkens without greying out.
+   Strength = --scrim (per page); the tint is ~35% light, so ÷0.65 makes --scrim
+   roughly "how much darker". Plus a heavier band at the top for the nav and title. */
+.scrim,
+.band {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+.scrim {
+  background: rgb(var(--tint));
+  opacity: min(1, calc(var(--scrim, 0.22) / 0.65));
+}
+.band {
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--tint), 0.5),
+    rgba(var(--tint), 0) 30%
+  );
+}

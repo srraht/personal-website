@@ -1,0 +1,151 @@
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px var(--gutter);
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.light {
+  color: #fff;
+}
+.dark {
+  color: var(--ink);
+}
+.mark {
+  display: block;
+  color: inherit;
+}
+/* Keep the global link hover (instant red text) off the logo: its own red sweep
+   (LogoMark.module.css) is the hover state. */
+.mark:hover {
+  color: inherit;
+}
+.links {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.link {
+  color: inherit;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.15s,
+    opacity 0.15s;
+  opacity: 0.78;
+}
+.link:hover,
+.active {
+  color: inherit;
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+
+/* Phones: hamburger + full-screen menu */
+.burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px; /* lines, not the tap area, sit on the page edge */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.burger span {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+}
+.burger span:first-child {
+  top: 17px;
+}
+.burger span:last-child {
+  top: 25px;
+}
+.burger:focus-visible,
+.menuLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(12, 12, 14, 0.82);
+  color: #fff;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.menu::backdrop {
+  background: none;
+}
+:global(html):has(.menu[open]) {
+  overflow: hidden;
+}
+/* Exactly where the hamburger was. */
+.menu .close {
+  position: absolute;
+  top: 13px;
+  right: 20px;
+}
+.menu .close span {
+  top: 21px;
+}
+.close span:first-child {
+  transform: rotate(45deg);
+}
+.close span:last-child {
+  transform: rotate(-45deg);
+}
+.menuLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 112px 20px 40px;
+}
+.menuLink {
+  color: inherit;
+  font-size: clamp(36px, 12vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  opacity: 0.6;
+}
+.menuLink:hover,
+.menuActive {
+  color: inherit;
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    padding: 20px;
+  }
+  .links {
+    display: none;
+  }
+  .burger {
+    display: block;
+    margin-block: -7px; /* keep the bar as tall as the logo */
+  }
+  .menu .close {
+    margin-block: 0;
+  }
+}

@@ -1,0 +1,307 @@
+.page {
+  min-height: 100vh;
+}
+.head {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  align-items: end;
+  gap: 40px;
+  padding: 64px var(--gutter) 34px;
+  border-bottom: 1px solid var(--rule);
+}
+.h1 {
+  margin: 0;
+  font-size: clamp(44px, 6.4vw, 104px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 500;
+}
+.intro {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+.cols,
+.row {
+  display: grid;
+  grid-template-columns: 132px 1fr 120px;
+  gap: 24px;
+}
+.cols {
+  padding: 14px var(--gutter);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  border-bottom: 1px solid var(--rule);
+}
+.right {
+  text-align: right;
+}
+.row {
+  padding: 30px var(--gutter);
+  border-bottom: 1px solid var(--rule-soft);
+  align-items: start;
+  transition: background 0.12s, color 0.12s;
+}
+.row:hover {
+  background: var(--hover-bg);
+  color: var(--hover-fg);
+}
+.date {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
+}
+.titleWrap {
+  display: grid;
+  gap: 8px;
+}
+.title {
+  font-size: clamp(22px, 2.5vw, 34px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.dek {
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 62ch;
+  text-wrap: pretty;
+  opacity: 0.75;
+}
+.topic {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-align: right;
+  padding-top: 8px;
+  color: var(--red);
+}
+.empty {
+  padding: 60px var(--gutter);
+  font-size: 15px;
+  opacity: 0.6;
+}
+.subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 56px var(--gutter) 64px;
+  border-bottom: 1px solid var(--rule);
+}
+.subInner {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.subLabel {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+.subLink {
+  font-size: clamp(20px, 2.2vw, 30px);
+  letter-spacing: -0.03em;
+  border-bottom: 2px solid var(--red);
+}
+.bits {
+  display: grid;
+  grid-template-columns: repeat(6, 9px);
+  gap: 2px;
+}
+.bits i {
+  aspect-ratio: 1;
+}
+.bits i:nth-child(1),
+.bits i:nth-child(6) {
+  background: var(--red);
+}
+.bits i:nth-child(3),
+.bits i:nth-child(5) {
+  background: var(--ink);
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px var(--gutter) 26px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+/* Post page */
+.postHead {
+  padding: 72px var(--gutter) 44px;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  text-align: center;
+}
+.postMeta {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+.postMeta .topic {
+  padding-top: 0;
+}
+.postTitle {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 88px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.postDek {
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.4;
+  max-width: 52ch;
+  text-wrap: pretty;
+  opacity: 0.8;
+}
+/* rail | article | mirror spacer → article sits dead centre.
+   The title row spans all columns; the rail spans both rows so its sticky
+   box starts at the very top and its tabs are viewport-centred from load. */
+.postLayout {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 80ch) minmax(200px, 1fr);
+  grid-template-rows: auto 1fr;
+  padding: 0 0 96px;
+}
+.postLayout > .postHead {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+.postLayout > .rail {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+.postBody {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 56px var(--gutter) 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.6;
+}
+.postBody > :first-child {
+  margin-top: 0;
+}
+.postBody p {
+  margin: 0 0 1.35em;
+}
+.postBody h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  scroll-margin-top: 32px;
+}
+.postBody h3 {
+  margin: 1.8em 0 0.6em;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  scroll-margin-top: 32px;
+}
+.postBody a {
+  border-bottom: 1px solid var(--red);
+}
+.postBody blockquote {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--red);
+  opacity: 0.85;
+}
+.postBody ul,
+.postBody ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.35em;
+}
+.postBody hr {
+  border: 0;
+  border-top: 1px solid var(--rule-soft);
+  margin: 2.4em 0;
+}
+.postBody code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.postBody pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-soft);
+  font-size: 0.85em;
+  line-height: 1.5;
+}
+.postBody figure {
+  margin: 2.2em 0;
+}
+.postBody figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+.postBody figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 2px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.back {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+@media (max-width: 960px) {
+  .postLayout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+  .postLayout > .postHead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .postLayout > .rail {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .postBody {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 100ch;
+    margin: 0 auto;
+    padding-top: 40px;
+  }
+}
+@media (max-width: 720px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .cols,
+  .row {
+    grid-template-columns: 96px 1fr;
+  }
+  .cols .right,
+  .topic {
+    display: none;
+  }
+  .subscribe {
+    flex-wrap: wrap;
+  }
+  .subInner {
+    flex-wrap: wrap;
+  }
+}

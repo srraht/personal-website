@@ -1,0 +1,57 @@
+.head {
+  padding: 56px var(--gutter) 48px;
+}
+.label {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+.title {
+  margin: 0;
+  font-size: clamp(56px, 11vw, 200px);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+/* Room around the glyphs so the glass warp isn't clipped by its canvas. */
+.glassTitle {
+  padding: 0.08em 0.1em 0.04em 0;
+}
+.intro {
+  margin: 0 0 0.6em;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+/* Small screens: intro goes under the title, against the right edge (the dark side of
+   the blog photo). */
+@media (max-width: 720px) {
+  .head {
+    padding: 32px 20px 32px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .title {
+    font-size: 17vw;
+  }
+  .intro {
+    align-self: flex-end;
+    max-width: 28ch;
+    text-align: right;
+  }
+}

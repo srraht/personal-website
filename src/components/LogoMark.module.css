@@ -1,0 +1,28 @@
+/* Hover (on the link around the mark): red sweeps in from the left over the white
+   pixels — each pixel fills left→right, timed by its column so the wipe is one
+   continuous motion. On leave it rewinds right→left. */
+.ink {
+  --step: 70ms; /* time per column; full sweep = 4 × step */
+  position: relative;
+  overflow: hidden;
+}
+.ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--step) linear;
+  transition-delay: calc((3 - var(--col)) * var(--step));
+}
+a:hover .ink::after,
+a:focus-visible .ink::after {
+  transform: scaleX(1);
+  transition-delay: calc(var(--col) * var(--step));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,137 @@
+/* White, slightly see-through type over a fixed photo (like the home cover). */
+.page {
+  position: relative;
+  isolation: isolate; /* PhotoBackdrop sits at z −1 inside this */
+  min-height: 100vh;
+  color: rgba(255, 255, 255, 0.88);
+  --rule-soft: rgba(255, 255, 255, 0.22);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hero: one slow marquee, alternating solid / outlined */
+.hero {
+  padding: 48px 0 56px;
+}
+/* Liquid-glass marquee (GlassName marquee mode); padding leaves room for the warp. */
+.marqueeText {
+  padding: 0.1em 0;
+  font-size: clamp(72px, 12vw, 220px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+/* Grid: two columns drifting at different speeds (DriftColumn), all cards the same size */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  --grid-width: 1100px; /* both columns together: smaller = smaller cards */
+  /* Centred. Bottom: room for the left column's drift. */
+  padding: 72px max(var(--gutter), (100% - var(--grid-width)) / 2) 200px;
+  border-top: 1px solid var(--rule-soft);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  min-width: 0;
+}
+.card {
+  position: relative;
+  margin: 0;
+}
+/* Covers the whole card. Kept outside the caption: its backdrop-filter would trap it. */
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.cardLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.media {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover .media {
+  transform: scale(1.03);
+}
+/* Frosted bar under each image, so the caption reads over any part of the photo. */
+.caption {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  background: var(--frost-bg);
+  border: 1px solid var(--frost-border);
+  -webkit-backdrop-filter: var(--frost-blur);
+  backdrop-filter: var(--frost-blur);
+  border-top: 0;
+}
+.idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.5;
+}
+.name {
+  font-size: 24px; /* longest title still fits on one line, so all cards match */
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.kind {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+  text-align: right;
+}
+.note {
+  margin: 0;
+  padding: 0 var(--gutter) 56px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 28px 0 36px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    row-gap: 56px;
+    padding: 48px 20px 80px;
+  }
+  /* One plain column: cards sit straight in the grid, in their original order. */
+  .column {
+    display: contents;
+  }
+  .caption {
+    grid-template-columns: 32px 1fr;
+  }
+  .kind {
+    grid-column: 2;
+    text-align: left;
+  }
+  .note {
+    padding: 0 20px 40px;
+  }
+}

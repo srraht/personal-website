@@ -1,0 +1,85 @@
+/* Wider than the text column, centred on it. */
+.wrap {
+  position: relative;
+  left: 50%;
+  width: min(1000px, 100vw - 2 * var(--gutter));
+  margin-top: 56px;
+  transform: translateX(-50%);
+}
+/* The game draws at 960×600, plus Unity's and itch.io's bars underneath. */
+.wide {
+  position: relative;
+  height: 700px;
+  background: #0e0c14;
+}
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.wrap .poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #0e0c14;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.cover {
+  object-fit: cover;
+  filter: brightness(0.6);
+  transition: filter 0.3s ease;
+}
+.poster:hover .cover,
+.poster:focus-visible .cover {
+  filter: brightness(0.8);
+}
+.poster:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 16px 44px;
+  background: #fff;
+  color: #16110f;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  transform: translate(-50%, -50%);
+}
+.wrap .narrow {
+  display: none;
+}
+.wrap .link {
+  display: inline-block;
+  margin-top: 14px;
+  border: 0;
+  font-size: 15px;
+  opacity: 0.75;
+}
+.wrap .link:hover {
+  opacity: 1;
+}
+/* Too narrow for the game itself. */
+@media (max-width: 1040px) {
+  .wide {
+    display: none;
+  }
+  .wrap .narrow {
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .play {
+    padding: 10px 26px;
+    font-size: 16px;
+  }
+}

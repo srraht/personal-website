@@ -1,0 +1,77 @@
+/* Fills the positioned parent; the h1 is placed by the caller's className. */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.title {
+  --glass-color: #fff;
+  margin: 0;
+  color: var(--glass-color);
+  pointer-events: auto;
+}
+.layer[data-ready] .title {
+  color: transparent;
+}
+.word {
+  display: inline-block;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* In the flow (height = the title's) rather than filling the parent. */
+.flow,
+.marquee {
+  position: relative;
+  inset: auto;
+}
+/* Marquee mode: also clipped sideways. */
+.marquee {
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: glass-slide 160s linear infinite; /* duration set inline */
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--glass-color);
+}
+.sep {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.14em;
+  margin: 0 0.32em;
+  background: var(--glass-color);
+}
+/* The canvas draws it once ready: hide the DOM copy and stop its slide. */
+.layer[data-ready] .outline {
+  -webkit-text-stroke-color: transparent;
+}
+.layer[data-ready] .sep {
+  background: transparent;
+}
+.layer[data-ready] .track {
+  animation: none;
+}
+@keyframes glass-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -1,0 +1,191 @@
+.host {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--paper-2);
+}
+.host:active {
+  cursor: grabbing;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  /* Hidden until the first layout, so cards don't flash at their default spot. */
+  visibility: hidden;
+}
+.host[data-ready] .world {
+  visibility: visible;
+}
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  will-change: transform;
+}
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--ink);
+}
+.num {
+  color: var(--red);
+}
+/* Caption + number on one line; optional subtitle below. */
+.captionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.subtitle {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.75;
+}
+.frame {
+  position: relative;
+}
+.hint {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 10px 18px 10px var(--gutter);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  z-index: 2;
+}
+.hintSoft {
+  opacity: 0.5;
+}
+@media (max-width: 720px) {
+  .hintSoft {
+    display: none;
+  }
+}
+
+/* soft tone — current gallery page */
+.soft {
+  background: transparent;
+}
+.soft .card {
+  display: flex;
+  flex-direction: column-reverse;
+  background: transparent;
+  border: 0;
+}
+/* Shadows, tinted from each card's own photo (--shadow-rgb / --shadow-a set in
+   GalleryWorld.tsx; placeholders fall back to the neutral ink tone).
+   - On the background: a ground layer under every card (widest blur).
+   - On photos behind: drawn inside each receiver by contactShadows.ts, blur scaled
+     by the depth gap, so nearer photos catch tighter shadows. */
+.groundLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.groundCard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.groundShadow {
+  box-shadow:
+    0 4px 10px
+      rgba(var(--shadow-rgb, 22, 17, 15), calc(var(--shadow-a, 0.14) * 0.5)),
+    0 20px 44px rgba(var(--shadow-rgb, 22, 17, 15), var(--shadow-a, 0.14));
+}
+.contact {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.contact > span {
+  position: absolute;
+  display: none;
+}
+.soft .caption {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px 2px 0;
+  border-bottom: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.soft .num {
+  color: inherit;
+  opacity: 0.55;
+}
+.soft .hint {
+  padding: 18px var(--gutter);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+  opacity: 0.7;
+}
+
+/* Click-to-come-forth: the veil sits above every card (z ≤ 100). The card itself
+   keeps its stacking spot; a copy (data-focused, GalleryWorld.tsx) rides on top. */
+.veil {
+  position: absolute;
+  inset: -60%;
+  z-index: 500;
+  background: var(--paper-2, var(--paper));
+  opacity: 0;
+  pointer-events: none;
+}
+.card[data-focused] {
+  z-index: 1000 !important;
+}
+.host[data-focus] {
+  cursor: zoom-out;
+}
+.soft .card {
+  cursor: pointer;
+}
+.host:active .card,
+.host[data-focus] .card {
+  cursor: inherit;
+}
+.soft .card:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+}
+.soft .card[data-focused] .frame {
+  box-shadow: 0 18px 60px
+    rgba(var(--shadow-rgb, 22, 17, 15), calc(var(--shadow-a, 0.14) * 1.3));
+  transition: box-shadow 0.4s ease;
+}
